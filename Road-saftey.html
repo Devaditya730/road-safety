@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road Safety Awareness</title>
+
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--accent:#ef4444}
+.light{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--accent:#dc2626}
+
+body{margin:0;font-family:Segoe UI;background:var(--bg);color:var(--text);scroll-behavior:smooth}
+
+header{background:linear-gradient(135deg,#ef4444,#dc2626);padding:30px;text-align:center;color:white}
+
+nav{position:sticky;top:0;background:#1e293b;padding:10px;text-align:center}
+nav a{color:white;margin:10px;text-decoration:none;font-weight:bold}
+nav a:hover{color:#ef4444}
+
+section{padding:25px;margin:20px;background:var(--card);border-radius:12px}
+h2{color:#f87171}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#334155;padding:15px;border-radius:10px}
+
+button{padding:10px;border:none;background:var(--accent);color:white;border-radius:6px;cursor:pointer}
+button:hover{opacity:.9}
+
+input{padding:10px;border-radius:6px;border:none;margin:5px;width:90%}
+
+footer{text-align:center;padding:15px;background:#020617;color:white}
+
+/* Popup */
+#popup{
+ position:fixed;top:0;left:0;width:100%;height:100%;
+ background:rgba(0,0,0,0.7);
+ display:flex;justify-content:center;align-items:center;
+}
+.popup-box{
+ background:var(--card);padding:30px;border-radius:10px;text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Popup -->
+<div id="popup">
+ <div class="popup-box">
+  <h2>🚦 Welcome</h2>
+  <p>This project teaches road safety rules and awareness.</p>
+  <button onclick="closePopup()">Start</button>
+ </div>
+</div>
+
+<header>
+<h1>🚦 Road Safety Awareness</h1>
+<p>Interactive School Project</p>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</header>
+
+<nav>
+<a href="#importance">Importance</a>
+<a href="#rules">Rules</a>
+<a href="#signs">Signs</a>
+<a href="#tips">Tips</a>
+<a href="#facts">Facts</a>
+<a href="#quiz">Quiz</a>
+<a href="#calculator">Speed</a>
+</nav>
+
+<section id="importance">
+<h2>Importance</h2>
+<div class="grid">
+<div class="card">🚗 Prevents accidents</div>
+<div class="card">🚶 Protects pedestrians</div>
+<div class="card">❤️ Saves lives</div>
+<div class="card">🚦 Maintains discipline</div>
+</div>
+</section>
+
+<section id="rules">
+<h2>Traffic Rules</h2>
+<ul>
+<li>Wear helmet and seatbelt</li>
+<li>Follow signals</li>
+<li>No phone while driving</li>
+<li>Never drink & drive</li>
+<li>Follow speed limits</li>
+</ul>
+</section>
+
+<section id="signs">
+<h2>Traffic Signs</h2>
+<ul>
+<li>🛑 Stop – come to a complete stop</li>
+<li>🚫 No Entry – vehicles not allowed</li>
+<li>⚠️ Warning – be careful</li>
+<li>🚸 School Zone – slow down</li>
+</ul>
+</section>
+
+<section id="tips">
+<h2>Safety Tips</h2>
+<div class="grid">
+<div class="card">Drivers: Keep distance</div>
+<div class="card">Pedestrians: Use zebra crossing</div>
+<div class="card">Cyclists: Wear helmet</div>
+</div>
+</section>
+
+<section id="facts">
+<h2>Facts</h2>
+<ul>
+<li>1.3 million deaths yearly</li>
+<li>Speeding causes accidents</li>
+<li>Helmets save lives</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2>Quiz</h2>
+<p id="question"></p>
+<div id="options"></div>
+<p id="score">Score: 0</p>
+<p id="timer">Time: 30</p>
+<button onclick="startQuiz()">Start Quiz</button>
+</section>
+
+<section id="calculator">
+<h2>Speed Calculator</h2>
+<input id="dist" placeholder="Distance (km)">
+<input id="timeInput" placeholder="Time (hr)">
+<button onclick="calcSpeed()">Calculate</button>
+<p id="speed"></p>
+</section>
+
+<footer>
+<p>© Road Safety Project</p>
+</footer>
+
+<script>
+function closePopup(){document.getElementById("popup").style.display="none";}
+function toggleTheme(){document.body.classList.toggle('light');}
+
+// Quiz
+const qs=[
+{q:'Red light means?',o:['Stop','Go'],a:0},
+{q:'Helmet is for?',o:['Style','Safety'],a:1},
+{q:'Zebra crossing is for?',o:['Cars','People'],a:1}
+];
+
+let i=0,score=0,time=30,timer,ended=false;
+
+function startQuiz(){
+ if(timer) return;
+ i=0;score=0;time=30;ended=false;
+ document.getElementById('score').innerText='Score: 0';
+ loadQ();startTimer();
+}
+
+function loadQ(){
+ if(i>=qs.length){endQuiz();return}
+ let q=qs[i];
+ document.getElementById('question').innerText=q.q;
+ document.getElementById('options').innerHTML=
+ q.o.map((op,idx)=>`<button onclick="ans(${idx})">${op}</button>`).join('');
+}
+
+function ans(x){
+ if(ended) return;
+ if(x===qs[i].a) score++;
+ i++;
+ document.getElementById('score').innerText='Score: '+score;
+ loadQ();
+}
+
+function startTimer(){
+ timer=setInterval(()=>{
+  time--;
+  document.getElementById('timer').innerText='Time: '+time;
+  if(time<=0){endQuiz();}
+ },1000);
+}
+
+function endQuiz(){
+ if(ended) return;
+ ended=true;
+ clearInterval(timer);
+ timer=null;
+
+ document.getElementById('question').innerText='Quiz Finished!';
+ document.getElementById('options').innerHTML='';
+}
+
+function calcSpeed(){
+ let d=document.getElementById('dist').value;
+ let t=document.getElementById('timeInput').value;
+ if(d&&t){
+  document.getElementById('speed').innerText='Speed: '+(d/t)+' km/h';
+ }
+}
+</script>
+
+</body>
+</html>
